@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Story Time for Kids</title>
+  <style>
+    body {
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #ff6f61;
+      padding: 20px;
+      border-bottom: 5px solid #ff9f1c;
+      color: white;
+      font-size: 2.5em;
+      text-shadow: 2px 2px #c94c4c;
+    }
+    h1 {
+      margin: 0;
+    }
+    button {
+      background: #ff9f1c;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 22px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+      margin-top: 30px;
+    }
+    button:hover {
+      background: #ff6f61;
+      transform: scale(1.05);
+    }
+    #story {
+      margin-top: 40px;
+      font-size: 1.5em;
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #444;
+      line-height: 1.6;
+      position: relative;
+    }
+    #story h3 {
+      color: #6a4c93;
+      margin-top: 0;
+    }
+    footer {
+      margin-top: 50px;
+      padding: 15px;
+      background: #6a4c93;
+      color: white;
+      font-size: 1em;
+    }
+    /* Fun animations */
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: yellow;
+      border-radius: 50%;
+      animation: twinkle 2s infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🌟 Welcome to Story Time 🌟
+  </header>
+
+  <button onclick="tellStory()">✨ Tell me a story ✨</button>
+  <div id="story">
+    <h3>Press the button to start!</h3>
+    <p>Every click brings a new magical adventure...</p>
+    <div class="stars"></div>
+  </div>
+
+  <footer>
+    © 2025 Story Time | Made with ❤️ for kids
+  </footer>
+
+  <script>
+    const stories = [
+      {title: "The Lost BalloonOne", text: "sunny afternoon, Mia’s red balloon slipped from her hand and floated into the sky. She thought it was gone forever, but the balloon drifted back down with a little note tied to it: Don’t worry, I’ll always come back to you. From then on, Mia believed balloons were messengers of kindness."},
+      {title: "The Brave Little Ant", text: "An ant named Pip wanted to carry a giant crumb to his family. The other ants laughed, saying it was too heavy. Pip didn’t give up. Slowly, step by step, he moved the crumb until it reached the nest. The ants cheered, and Pip became the smallest hero in the colony."},
+      {title: "The Rainbow Bridge", text: "After a rainy day, a rainbow stretched across the sky. A curious squirrel climbed it, thinking it was a bridge. To his surprise, the rainbow led him to a field of glowing flowers. He picked one and brought it home, lighting his tree with gentle rainbow colors forever."}, 
+      {title: "The Sleepy Star", text: "A little star yawned so loudly that it fell from the sky. It landed in Lily’s backyard. She tucked it into a teacup with a tiny blanket. In the morning, the star twinkled awake and whispered, Thank you for the nap, before flying back to its place in the sky."},
+      {title: "The Dragon Who Loved Flowers", text: "Everyone feared the dragon on the mountain. But one day, a boy named Sam followed the dragon and saw it planting roses. “I don’t burn villages, the dragon said softly. I make gardens.” From then on, the villagers called it the Flower Dragon."}, 
+      {title: "The Singing Fish", text: "In a quiet pond, there lived a fish that sang every night. The frogs and crickets listened in awe. One day, the fish lost its voice. The animals gathered and sang for the fish instead. The fish smiled, and soon, its song returned, brighter than ever."}, 
+      {title: "The Cloud Painter", text: "A little cloud loved painting pictures in the sky—dragons, castles, and smiling faces. But when the wind blew too hard, the paintings disappeared. The cloud felt sad, until children below pointed and laughed with joy: Look at the shapes! The cloud realized its art was still loved, even if it faded."}, 
+      {title: "The Helpful Shadow", text: "Tommy was afraid of the dark until his shadow waved at him. At night, the shadow danced and told funny stories on the wall. It became his bedtime friend. Soon, Tommy looked forward to the dark, because it meant his shadow would come alive."},
+      {title: "The Little Robot’s Wish", text: "A tiny robot swept floors in a big workshop. One night, it looked at the stars and whispered, I wish I had a friend. The next morning, a girl brought in her broken toy robot. She placed it beside the little robot. With sparks and joy, the two robots blinked at each other and became best friends."},
+      {title: "The Magic Shoes", text: "Ella found an old pair of shoes in her grandmother’s attic. When she wore them, they made her dance beautifully, even though she had never danced before. She twirled and spun until the shoes whispered, The magic is inside you, not us. From then on, Ella danced with her own heart."},
+      
+      {title: "The Whispering Tree", text: "In the middle of the forest stood a giant tree that whispered secrets to those who listened. One day, a boy leaned against it and heard, “Be kind, and the world will be kind to you.” From that day on, he always shared kindness, and kindness always came back."}, 
+      {title: "The Lost Feather", text: "A bird dropped a shiny feather while flying over the village. A little girl picked it up, and suddenly, she felt lighter than air. She floated for a moment, giggling, before gently landing. She kept the feather as her lucky charm forever."},
+      {title: "The Dancing Shoes of the Cat", text: "A cat found a pair of tiny red shoes by the river. When it slipped them on, the cat began to dance on two legs! The animals clapped and cheered, and from then on, the cat became the forest’s best dancer."}, 
+      {title: "The Moon’s Gift", text: "A child cried because she lost her toy. That night, the moon peeked through her window and shone a beam of light. In it was a small glowing marble. The girl held it tight, realizing it was a gift from the moon itself."}, 
+      {title: "The Friendly Giant", text: "A giant lived on the edge of the village, and everyone thought he was scary. But one day, he helped a farmer carry water buckets with his huge hands. Soon, the villagers discovered he was gentle and kind, and they invited him to their festivals."}, 
+      {title: "The Clock That Smiled", text: "A dusty clock in Grandma’s house suddenly blinked and smiled at Max. “I love telling time,” it said cheerfully. Every hour, it winked and sang a little tune. Max no longer thought time was boring—it was magical."}, 
+      {title: "The Firefly Lantern", text: "A little boy couldn’t sleep because it was too dark. Suddenly, hundreds of fireflies gathered in a jar on his windowsill, glowing like a lantern. He whispered, “Thank you,” and slept peacefully with their gentle light."}, 
+      {title: "The Secret Door in the Garden", text: "Behind the roses, Emma found a tiny wooden door. She opened it and discovered a world where squirrels wore hats and mice drank tea. She promised to visit often, but kept it a secret between her and the animals."}, 
+      {title: "The Brave Snowflake", text: "Among billions of snowflakes, one tiny flake feared melting. When it landed on a child’s mitten, the child whispered, “You are the most beautiful snowflake I’ve ever seen.” The little flake sparkled happily, no longer afraid."}, 
+      {title: "The Talking Book", text: "At the library, Oliver opened a dusty book. To his surprise, it whispered, “Read me out loud, and I’ll take you inside the story.” He read, and suddenly, he was riding a pirate ship! Books became his favorite treasure."}, 
+      {title: "The Golden Apple", text: "In the orchard, one apple shone like gold. A girl picked it, and when she took a bite, her laughter filled the air like music. The tree smiled and whispered, “Happiness grows when you share it.” She shared the apple, and everyone laughed together."}, 
+      {title: "The Little Train That Could Sing", text: "A tiny toy train in Leo’s room sang lullabies at night. Its songs made Leo’s dreams sweet and gentle. When he woke up, the train stood silently, waiting for the next night’s adventure."}, 
+      {title: "The Ocean’s Secret", text: "On the beach, Mia found a seashell that whispered when she held it to her ear: “The ocean loves you.” Every time she felt sad, she listened to the shell and felt the waves hugging her heart."}, 
+      {title: "The Candy Cloud", text: "A cloud one day turned pink and began raining gumdrops. Children ran around catching candy in their hands. The cloud giggled, and then floated away, promising to return on another sweet day."}, 
+      {text: "The Magic Paintbrush", text: "A boy found a paintbrush that made his drawings real. He drew a kite, and it flew into the sky. He drew a puppy, and it wagged its tail. He realized the greatest thing to draw was a smile—and it stayed forever."}, 
+      {title: "The Little Bridge", text: "A mouse built a tiny bridge from twigs across a stream. Bigger animals laughed, saying it was too small. But one rainy day, when the water rose, the little bridge saved them all. The mouse became the hero of the forest."}, 
+      {title: "The Friendly Shadow Puppets", text: "At bedtime, Nora’s father made shadow puppets on the wall. One night, the puppets waved on their own and told her, “We’ll keep you company.” From then on, Nora was never afraid of the dark."}, 
+      {title: "The Magical Kite", text: "A red kite soared higher than the others. Suddenly, it pulled the boy holding it into the sky! They flew over mountains and seas before the kite gently lowered him back. The boy whispered, Thank you, friend."}, 
+      {title: "The Sleepy Owl", text: "All the owls stayed awake at night, except one who loved to nap. The animals teased him, but one day, the sleepy owl woke up early and saw the first sunrise. He shared the beauty with everyone, and they stopped laughing"}, 
+      {title: "The Starry Blanket", text: "On a cold night, a little girl shivered in her bed. Suddenly, the stars floated down and wrapped her in a glowing blanket. She slept warm and cozy, dreaming of galaxies. In the morning, the blanket was gone, but the warmth stayed in her heart."}, 
+      {title: "The Little Bell", text: "A rusty bell in the village square hadn’t rung for years. One day, a child gave it a gentle push. It rang so sweetly that everyone gathered to listen. From then on, the bell rang every day, bringing joy."}, 
+      {title: "The Paper Boat’s Journey", text: "A boy placed a paper boat in a puddle. The boat floated through streams and rivers until it reached the ocean. There, it became a real ship, sailing proudly under the stars."}, 
+      {title: "The Friendly Wind", text: "A strong wind blew hats away in the market. Children chased them, laughing. But then, the wind gently placed each hat back on their heads and whispered, Just playing!"}, 
+      {title: "The Magic Mirror", text: "Lucy found a mirror that didn’t show her reflection. Instead, it showed her as a princess, an astronaut, and a painter. She smiled, realizing she could become anything she dreamed of."}, 
+    ];
+
+    function tellStory() {
+      const randomIndex = Math.floor(Math.random() * stories.length);
+      const story = stories[randomIndex];
+      const storyDiv = document.getElementById("story");
+
+      storyDiv.innerHTML = `<h3>${story.title}</h3><p>${story.text}</p><div class="stars"></div>`;
+
+      // Create twinkling stars
+      const starsDiv = storyDiv.querySelector(".stars");
+      starsDiv.innerHTML = "";
+      for (let i = 0; i < 15; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.animationDuration = (1 + Math.random() * 2) + "s";
+        starsDiv.appendChild(star);
+      }
+    }
+  </script>
+</body>
+</html>
